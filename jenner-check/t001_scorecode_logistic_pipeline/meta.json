@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_scorecode_logistic_pipeline",
+  "source_file": "Logistic_Regression__Pipeline_1_/ScoreCode992254237.sas",
+  "source_blob_sha": "ff672c313199e213db8dcefcdfca249dd16df6b2",
+  "source_commit": "c5d378454f1da32a3f1c7d3d0d86eb8cbd7958af",
+  "notes": "Generated logistic-regression score code inlined unchanged inside a data step reading 10 mock AVG_of_BLOWER02 values (one missing); proc print and proc freq added to show the result."
+}

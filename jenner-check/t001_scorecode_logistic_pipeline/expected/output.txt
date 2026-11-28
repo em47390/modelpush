@@ -1,0 +1,28 @@
+                                                   The Jenner System             08:39 Saturday, November 28, 2026     1
+
+                                                                               P_
+                                             AVG_of_                        DEFMIS_
+                                     Obs    BLOWER02    I_DEF    P_DEFOK       H
+
+                                       1       0.5      OK       0.99115    0.00885
+                                       2       1.2      OK       0.97684    0.02316
+                                       3       2.8      OK       0.81881    0.18119
+                                       4       3.4      OK       0.66167    0.33833
+                                       5        .       OK       0.96394    0.03606
+                                       6       4.1      MIS_H    0.42399    0.57601
+                                       7       0.1      OK       0.99492    0.00508
+                                       8       5.6      MIS_H    0.08315    0.91685
+                                       9       2.2      OK       0.91260    0.08740
+                                      10       3.9      MIS_H    0.49319    0.50681
+
+                                                   The Jenner System             08:39 Saturday, November 28, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                       Into: DEF
+
+                                                                Cumulative    Cumulative
+                             I_DEF    Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             MIS_H            3     30.00            3        30.00
+                             OK               7     70.00           10       100.00

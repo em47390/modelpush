@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-11-28T08:40:05.941426Z",
+  "_captured_run_id": "r_900a205449a2424db4d1c64a4bb08d15",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SCORING_INPUT has 10 observations and 1 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
