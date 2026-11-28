@@ -1,0 +1,125 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Scoring harness: a few rows of the one input the score code reads,
+5             then the generated score code from ScoreCode992254237.sas, verbatim. */
+6          data work.scoring_input;
+7             input AVG_of_BLOWER02 @@;
+8             datalines;
+10         ;
+11         run;
+NOTE: DATA WORK.SCORING_INPUT
+
+NOTE: Processing inline DATALINES (1 lines)
+
+NOTE: The data set WORK.SCORING_INPUT has 10 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12
+13         data work.scored;
+14            set work.scoring_input;
+15            /*---------------------------------------------------------
+16              Generated SAS Scoring Code
+17              Date: 13Apr2023:07:32:50
+18              -------------------------------------------------------*/
+19
+20            drop _badval_ _linp_ _temp_ _i_ _j_;
+21            _badval_ = 0;
+22            _linp_   = 0;
+23            _temp_   = 0;
+24            _i_      = 0;
+25            _j_      = 0;
+26            drop MACLOGBIG;
+27            MACLOGBIG= 7.0978271289338392e+02;
+28
+29            array _xrow_95517271_0_{2} _temporary_;
+30            array _beta_95517271_0_{2} _temporary_ (    5.41689105770283
+31                    -1.3959292806597);
+32
+33            if missing(AVG_of_BLOWER02)
+34               then do;
+35                  _badval_ = 1;
+36                  goto skip_95517271_0;
+37            end;
+38
+39            do _i_=1 to 2; _xrow_95517271_0_{_i_} = 0; end;
+40
+41            _xrow_95517271_0_[1] = 1;
+42
+43            _xrow_95517271_0_[2] = AVG_of_BLOWER02;
+44
+45            do _i_=1 to 2;
+46               _linp_ + _xrow_95517271_0_{_i_} * _beta_95517271_0_{_i_};
+47            end;
+48
+49            skip_95517271_0:
+50            length I_DEF $5;
+51            label I_DEF = 'Into: DEF';
+52            array _levels_95517271_{2} $ 5 _TEMPORARY_ ('OK'
+53            ,'MIS_H'
+54            );
+55            label P_DEFOK = 'Predicted: DEF=OK';
+56            if (_badval_ eq 0) and not missing(_linp_) then do;
+57               if (_linp_ > 0) then do;
+58                  P_DEFOK = 1 / (1+exp(-_linp_));
+59               end; else do;
+60                  P_DEFOK = exp(_linp_) / (1+exp(_linp_));
+61               end;
+62               P_DEFMIS_H = 1 - P_DEFOK;
+63               if P_DEFOK >= 0.5                  then do;
+64                  I_DEF = _levels_95517271_{1};
+65               end; else do;
+66                  I_DEF = _levels_95517271_{2};
+67               end;
+68            end; else do;
+69               _linp_ = .;
+70               P_DEFOK = .;
+71               P_DEFMIS_H = .;
+72               I_DEF = ' ';
+73            end;
+74
+75
+76            *------------------------------------------------------------*;
+77            * Initializing missing posterior and classification variables ;
+78            *------------------------------------------------------------*;
+79            label "P_DEFMIS_H"n ='Predicted: DEF=MIS_H';
+80            if "P_DEFMIS_H"n = . then "P_DEFMIS_H"n =0.0360576923;
+81            label "P_DEFOK"n ='Predicted: DEF=OK';
+82            if "P_DEFOK"n = . then "P_DEFOK"n =0.9639423077;
+83            label "I_DEF"n ='Into: DEF';
+84            if missing('I_DEF'n) then do;
+85               drop _P_;
+86               _P_= 0.0 ;
+87               if 'P_DEFOK'n > _P_ then do;
+88               _P_ = 'P_DEFOK'n;
+89               'I_DEF'n = 'OK';
+90               end;
+91               if 'P_DEFMIS_H'n > _P_ then do;
+92               _P_ = 'P_DEFMIS_H'n;
+93               'I_DEF'n = 'MIS_H';
+94               end;
+95            end;
+96
+97         run;
+NOTE: DATA WORK.SCORED
+
+
+NOTE: There were 10 observations read from the data set WORK.SCORING_INPUT.
+NOTE: The data set WORK.SCORED has 10 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+98
+99         proc print data=work.scored;
+100        run;
+NOTE: PROC PRINT data=WORK.SCORED
+
+NOTE: PROC PRINT completed: 10 observations printed, 4 variables
+101
+102        proc freq data=work.scored;
+103           tables I_DEF;
+104        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
